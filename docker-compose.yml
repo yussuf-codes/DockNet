@@ -1,0 +1,14 @@
+services:
+  api:
+    image: hello-docker-api:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5001:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+    init: true
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
