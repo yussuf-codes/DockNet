@@ -1,4 +1,4 @@
-# HelloDocker
+# dotnet-x-docker
 
 HelloDocker is a small, production-minded ASP.NET Core 10 API that demonstrates how to package and run a .NET service with Docker. It uses a cache-friendly multi-stage build, a minimal ASP.NET Core runtime image, and a non-root container user.
 
@@ -107,7 +107,3 @@ Common environment variables:
 - The final image runs as the built-in unprivileged .NET container user.
 - `no-new-privileges` is enabled in the Compose service.
 - Put TLS termination, authentication, rate limiting, and external health monitoring at the appropriate platform or reverse-proxy layer before using this sample in production.
-
-## License
-
-No license has been added. Add a license before redistributing or accepting external contributions.
