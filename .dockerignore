@@ -1,18 +1,12 @@
-# Source-control and IDE metadata
+# Source-control
 .git/
 .github/
-.vs/
-.vscode/
 
 # Build output
 **/bin/
 **/obj/
-**/out/
-**/TestResults/
-artifacts/
 
 # Files not required by the image build
 Dockerfile*
 docker-compose*.yml
-compose*.yml
 **/*.md

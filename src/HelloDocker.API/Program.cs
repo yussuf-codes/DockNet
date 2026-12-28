@@ -7,8 +7,7 @@ WebApplication app = builder.Build();
 
 app.MapGet("/", () => Results.Ok(new
 {
-    message = "Hello from Docker!",
-    service = "HelloDocker.API"
+    message = "Hello from Docker!"
 }));
 
 app.MapGet("/health", () => Results.Ok(new
