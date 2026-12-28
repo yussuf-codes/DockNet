@@ -41,7 +41,7 @@ jobs:
 
       - name: Scan the tested image for high and critical vulnerabilities
         run: |
-          docker image save -o "$RUNNER_TEMP/api.tar" hello-docker-api:local
+          docker image save -o "$RUNNER_TEMP/api.tar" docknet-api:local
           docker run --rm -v "$RUNNER_TEMP/api.tar:/api.tar:ro" \
             aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
             image --input /api.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1

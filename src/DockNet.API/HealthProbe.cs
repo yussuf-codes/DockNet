@@ -3,6 +3,8 @@ using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
 
+namespace DockNet.API;
+
 internal static class HealthProbe
 {
     // Run inside the shell-free image without starting a second web server.

@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/HelloDocker.API/HelloDocker.API.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/HelloDocker.API.Tests/HelloDocker.API.Tests.csproj" />
-  </Folder>
-</Solution>

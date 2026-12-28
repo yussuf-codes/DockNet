@@ -1,4 +1,4 @@
-namespace HelloDocker.API.Tests;
+namespace DockNet.API.Tests;
 
 public class EndpointTests
 {
@@ -8,7 +8,7 @@ public class EndpointTests
         var result = Endpoints.Welcome();
 
         Assert.Equal(200, result.StatusCode);
-        Assert.Equal("Hello from Docker!", result.Value!.Message);
+        Assert.Equal("Hello from DockNet!", result.Value!.Message);
     }
 
     [Fact]

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DockNet.API/DockNet.API.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DockNet.API.Tests/DockNet.API.Tests.csproj" />
+  </Folder>
+</Solution>

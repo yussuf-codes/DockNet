@@ -3,11 +3,11 @@
 FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831 AS build
 WORKDIR /src
 
-COPY src/HelloDocker.API/HelloDocker.API.csproj ./
-RUN --mount=type=tmpfs,target=/tmp dotnet restore HelloDocker.API.csproj
+COPY src/DockNet.API/DockNet.API.csproj ./
+RUN --mount=type=tmpfs,target=/tmp dotnet restore DockNet.API.csproj
 
-COPY src/HelloDocker.API/ ./
-RUN dotnet publish HelloDocker.API.csproj \
+COPY src/DockNet.API/ ./
+RUN dotnet publish DockNet.API.csproj \
     --configuration Release \
     --output /app/publish \
     --no-restore \
@@ -25,6 +25,6 @@ COPY --from=build --chmod=a=rX /app/publish/ ./
 USER $APP_UID
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD ["dotnet", "HelloDocker.API.dll", "--healthcheck"]
+    CMD ["dotnet", "DockNet.API.dll", "--healthcheck"]
 
-ENTRYPOINT ["dotnet", "HelloDocker.API.dll"]
+ENTRYPOINT ["dotnet", "DockNet.API.dll"]

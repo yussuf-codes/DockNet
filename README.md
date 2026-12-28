@@ -1,6 +1,6 @@
-# dotnet-x-docker
+# DockNet
 
-HelloDocker is an ASP.NET Core 11 minimal API packaged as a non-root Linux container.
+DockNet is an ASP.NET Core 11 minimal API packaged as a non-root Linux container.
 
 ## Run and test with Docker Compose
 
@@ -16,7 +16,7 @@ docker compose down
 
 | Endpoint | Expected HTTP 200 response |
 | --- | --- |
-| `GET /` | `{"message":"Hello from Docker!"}` |
+| `GET /` | `{"message":"Hello from DockNet!"}` |
 | `GET /health` | `{"status":"Healthy","timestamp":"2026-01-01T00:00:00+00:00"}` with the current UTC time |
 
 Compose runs in `Production` and publishes port `8080` only on the host's loopback address at port `5001`. It drops all Linux capabilities, prevents privilege escalation, and mounts a read-only root filesystem with a 16 MiB temporary filesystem at `/tmp`.
@@ -24,10 +24,10 @@ Compose runs in `Production` and publishes port `8080` only on the host's loopba
 ## Run with Docker alone
 
 ```bash
-docker build --tag hello-docker-api:local .
+docker build --tag docknet-api:local .
 docker run --rm --init --publish 127.0.0.1:5001:8080 \
   --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777 \
-  --cap-drop ALL --security-opt no-new-privileges:true hello-docker-api:local
+  --cap-drop ALL --security-opt no-new-privileges:true docknet-api:local
 ```
 
 ## Run from source
@@ -37,7 +37,7 @@ Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), th
 ```bash
 dotnet restore
 dotnet build --configuration Release --no-restore
-dotnet run --project src/HelloDocker.API -c Release --no-build --launch-profile http
+dotnet run --project src/DockNet.API -c Release --no-build --launch-profile http
 ```
 
 The HTTP launch profile uses `Development` on port 5001. Stop the Compose service before using the same port.
@@ -51,7 +51,7 @@ The xUnit tests exercise both endpoint handlers and the health probe with simula
 
 The Dockerfile pins the SDK and Ubuntu Chiseled ASP.NET runtime by digest. The final image has no shell or package manager. It runs as the built-in non-root user with read-only, root-owned application files and .NET diagnostics disabled. The runtime uses invariant globalization. Revisit that choice if the API needs culture-specific behavior. Update `.dockerignore` when adding source directories or runtime assets.
 
-Docker invokes `dotnet HelloDocker.API.dll --healthcheck` to request `/health` on loopback. The probe uses the first port in `ASPNETCORE_HTTP_PORTS` (default `8080`), bypasses proxies, rejects redirects and requires HTTP 200 within three seconds. If changing the listener, keep that port and the container port mapping in sync. After a 10-second startup period, three consecutive failures at 30-second intervals mark the container unhealthy.
+Docker invokes `dotnet DockNet.API.dll --healthcheck` to request `/health` on loopback. The probe uses the first port in `ASPNETCORE_HTTP_PORTS` (default `8080`), bypasses proxies, rejects redirects and requires HTTP 200 within three seconds. If changing the listener, keep that port and the container port mapping in sync. After a 10-second startup period, three consecutive failures at 30-second intervals mark the container unhealthy.
 
 Docker's restart policy alone does not replace an unhealthy running container. Configure the deployment platform to monitor health and handle recovery. The current API has no downstream dependencies. Add separate readiness checks if dependencies become necessary to serve requests.
 

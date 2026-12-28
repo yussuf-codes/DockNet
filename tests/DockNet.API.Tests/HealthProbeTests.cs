@@ -1,6 +1,6 @@
 using System.Net;
 
-namespace HelloDocker.API.Tests;
+namespace DockNet.API.Tests;
 
 public class HealthProbeTests
 {

@@ -1,6 +1,8 @@
+name: docknet
+
 services:
   api:
-    image: hello-docker-api:local
+    image: docknet-api:local
     build:
       context: .
       dockerfile: Dockerfile

@@ -13,7 +13,7 @@ echo "Container health and security settings passed"
 
 base=http://127.0.0.1:5001
 curl --fail --silent --show-error --max-time 5 "$base/" |
-    jq -e '.message == "Hello from Docker!"' >/dev/null
+    jq -e '.message == "Hello from DockNet!"' >/dev/null
 echo "Welcome response passed"
 
 curl --fail --silent --show-error --max-time 5 "$base/health" |
@@ -22,9 +22,9 @@ curl --fail --silent --show-error --max-time 5 "$base/health" |
             (sub("(\\.[0-9]+)?(Z|\\+00:00)$"; "Z") | fromdateiso8601 > 0))' >/dev/null
 echo "Health response and UTC timestamp passed"
 
-docker compose exec -T api dotnet HelloDocker.API.dll --healthcheck
+docker compose exec -T api dotnet DockNet.API.dll --healthcheck
 # The probe must fail when the target is unreachable.
-if docker compose exec -T -e ASPNETCORE_HTTP_PORTS=1 api dotnet HelloDocker.API.dll --healthcheck; then
+if docker compose exec -T -e ASPNETCORE_HTTP_PORTS=1 api dotnet DockNet.API.dll --healthcheck; then
     echo "Probe incorrectly accepted a closed port" >&2
     exit 1
 else

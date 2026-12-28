@@ -18,7 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../../src/HelloDocker.API/HelloDocker.API.csproj" />
+    <ProjectReference Include="../../src/DockNet.API/DockNet.API.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,5 +1,5 @@
 # Only send the files needed to publish the API.
 **
-!src/HelloDocker.API/*.csproj
-!src/HelloDocker.API/*.cs
-!src/HelloDocker.API/appsettings.json
+!src/DockNet.API/*.csproj
+!src/DockNet.API/*.cs
+!src/DockNet.API/appsettings.json

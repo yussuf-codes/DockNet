@@ -1,3 +1,4 @@
+using DockNet.API;
 using Microsoft.AspNetCore.Builder;
 
 if (args is ["--healthcheck"])
