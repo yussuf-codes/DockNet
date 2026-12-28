@@ -2,7 +2,10 @@ name: CI
 
 on:
   push:
-    branches: master
+    branches: [master]
+  pull_request:
+  schedule:
+    - cron: '17 5 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -11,21 +14,37 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v6.1.0
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 11.0.x
 
-      - name: Restore
-        run: dotnet restore
+      - run: dotnet restore
+      - run: dotnet build --configuration Release --no-restore
 
-      - name: Build
-        run: dotnet build --configuration Release --no-restore
+      - name: Build and wait for the API
+        run: docker compose up --build --wait --wait-timeout 90 api
 
-      - name: Build container image
-        run: docker build --tag hello-docker-api:ci .
+      - name: Test the running container
+        run: bash tests/smoke.sh
+
+      - name: Scan the tested image for high and critical vulnerabilities
+        run: |
+          docker image save -o "$RUNNER_TEMP/api.tar" hello-docker-api:local
+          docker run --rm -v "$RUNNER_TEMP/api.tar:/api.tar:ro" \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image --input /api.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1
+
+      - name: Show API logs on failure
+        if: failure()
+        run: docker compose logs api
+
+      - name: Stop the API
+        if: always()
+        run: docker compose down

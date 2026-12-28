@@ -2,6 +2,11 @@ using System;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 
+if (args is ["--healthcheck"])
+{
+    return await HealthProbe.RunAsync();
+}
+
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 WebApplication app = builder.Build();
 
@@ -17,3 +22,4 @@ app.MapGet("/health", () => Results.Ok(new
 }));
 
 app.Run();
+return 0;

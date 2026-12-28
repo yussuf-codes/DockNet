@@ -1,12 +1,5 @@
-# Source-control
-.git/
-.github/
-
-# Build output
-**/bin/
-**/obj/
-
-# Files not required by the image build
-Dockerfile*
-docker-compose*.yml
-**/*.md
+# Only send the files needed to publish the API.
+**
+!src/HelloDocker.API/*.csproj
+!src/HelloDocker.API/*.cs
+!src/HelloDocker.API/appsettings.json
