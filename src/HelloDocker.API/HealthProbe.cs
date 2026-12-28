@@ -8,18 +8,23 @@ internal static class HealthProbe
     // Run inside the shell-free image without starting a second web server.
     public static async Task<int> RunAsync()
     {
-        var ports = Environment.GetEnvironmentVariable("ASPNETCORE_HTTP_PORTS") ?? "8080";
-        if (!ushort.TryParse(ports.Split(';')[0], out var port) || port == 0)
-        {
-            Console.Error.WriteLine("Expected an HTTP port in ASPNETCORE_HTTP_PORTS.");
-            return 1;
-        }
-
         using var client = new HttpClient(new HttpClientHandler
         {
             UseProxy = false,
             AllowAutoRedirect = false
         }) { Timeout = TimeSpan.FromSeconds(3) };
+
+        return await RunAsync(client, Environment.GetEnvironmentVariable("ASPNETCORE_HTTP_PORTS"));
+    }
+
+    internal static async Task<int> RunAsync(HttpClient client, string? ports)
+    {
+        ports ??= "8080";
+        if (!ushort.TryParse(ports.Split(';')[0], out var port) || port == 0)
+        {
+            Console.Error.WriteLine("Expected an HTTP port in ASPNETCORE_HTTP_PORTS.");
+            return 1;
+        }
 
         try
         {

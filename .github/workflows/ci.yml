@@ -28,6 +28,11 @@ jobs:
       - run: dotnet restore
       - run: dotnet build --configuration Release --no-restore
 
+      - name: Run unit tests
+        env:
+          VSTEST_ARTIFACTS_DIRECTORY: ${{ runner.temp }}/vstest
+        run: dotnet test --configuration Release --no-build -- RunConfiguration.TreatNoTestsAsError=true
+
       - name: Build and wait for the API
         run: docker compose up --build --wait --wait-timeout 90 api
 

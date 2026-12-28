@@ -42,6 +42,11 @@ dotnet run --project src/HelloDocker.API -c Release --no-build --launch-profile 
 
 The HTTP launch profile uses `Development` on port 5001. Stop the Compose service before using the same port.
 
+## Unit tests
+
+Run `dotnet test --configuration Release` from the repository root with the .NET 11 SDK.
+The xUnit tests exercise both endpoint handlers and the health probe with simulated HTTP responses. They run without Docker or a listening server.
+
 ## Image and health checks
 
 The Dockerfile pins the SDK and Ubuntu Chiseled ASP.NET runtime by digest. The final image has no shell or package manager. It runs as the built-in non-root user with read-only, root-owned application files and .NET diagnostics disabled. The runtime uses invariant globalization. Revisit that choice if the API needs culture-specific behavior. Update `.dockerignore` when adding source directories or runtime assets.
@@ -52,7 +57,7 @@ Docker's restart policy alone does not replace an unhealthy running container. C
 
 ## Release checks
 
-CI runs on pull requests, pushes to `master`, manual dispatch and a weekly schedule. It builds the Release configuration, starts Compose, tests both endpoints and container restrictions, and checks that the probe rejects an unreachable port. Trivy scans an archive of the tested image without access to the Docker socket. High or critical vulnerabilities and scan errors fail the job.
+CI runs on pull requests, pushes to `master`, manual dispatch and a weekly schedule. It builds the Release configuration, runs the unit tests, starts Compose, tests both endpoints and container restrictions, and checks that the probe rejects an unreachable port. Trivy scans an archive of the tested image without access to the Docker socket. High or critical vulnerabilities and scan errors fail the job.
 
 Review Dependabot updates for Docker base images and GitHub Actions weekly. Refresh the pinned Trivy image in the workflow and Dockerfile frontend digest when updating build tools. Require a passing CI run before deploying and deploy the tested image by digest. CI does not publish images.
 
